@@ -1,0 +1,494 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Меню бара: ТТК</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#faf6f2;color:#333;font-size:16px;line-height:1.4}
+header{background:#3e2723;color:#fff;padding:20px 16px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:22px}
+main{padding:8px 12px 40px}
+h2{font-size:18px;color:#5d4037;margin:22px 4px 8px;text-transform:uppercase;letter-spacing:.5px}
+details{background:#fff;border-radius:12px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:right;color:#8d6e63;font-size:20px}
+details[open] summary::after{content:"–"}
+.name{font-weight:bold;font-size:17px;color:#3e2723}
+.comp{font-size:14px;color:#8d6e63}
+.body{padding:0 16px 16px;border-top:1px solid #efe7e1}
+.desc{font-style:italic;color:#5d4037;font-size:15px;margin:12px 0}
+ul{list-style:none;padding:0;margin:8px 0}
+li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #f1ebe6;font-size:15px}
+li b{white-space:nowrap;font-weight:normal;color:#6d4c41}
+.meta{margin-top:12px;font-size:14px;color:#6d4c41;background:#f5efe9;padding:10px 12px;border-radius:8px;font-weight:bold}
+.method{font-size:15px;line-height:1.5;white-space:pre-line;margin:6px 0 0}
+h3{font-size:15px;color:#3e2723;margin:14px 0 0}
+.empty{color:#8d6e63;font-style:italic;margin:4px 4px 12px}
+html[data-theme="dark"] body{background:#1c1714;color:#e8ddd6}
+html[data-theme="dark"] header{background:#000;color:#fff}
+html[data-theme="dark"] h2{color:#c8a48f}
+html[data-theme="dark"] details{background:#2a221e;box-shadow:none}
+html[data-theme="dark"] .name{color:#f3e6dc}
+html[data-theme="dark"] .comp{color:#b59a8a}
+html[data-theme="dark"] .body{border-top:1px solid #3a2f29}
+html[data-theme="dark"] .desc{color:#d7b9a8}
+html[data-theme="dark"] li{border-bottom:1px solid #3a2f29}
+html[data-theme="dark"] li b{color:#d7b9a8}
+html[data-theme="dark"] .meta{background:#352a24;color:#d7b9a8}
+html[data-theme="dark"] summary::after{color:#b59a8a}
+html[data-theme="dark"] h3{color:#f3e6dc}
+html[data-theme="dark"] .empty{color:#b59a8a}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) body{background:#1c1714;color:#e8ddd6}
+html:not([data-theme="light"]) header{background:#000;color:#fff}
+html:not([data-theme="light"]) h2{color:#c8a48f}
+html:not([data-theme="light"]) details{background:#2a221e;box-shadow:none}
+html:not([data-theme="light"]) .name{color:#f3e6dc}
+html:not([data-theme="light"]) .comp{color:#b59a8a}
+html:not([data-theme="light"]) .body{border-top:1px solid #3a2f29}
+html:not([data-theme="light"]) .desc{color:#d7b9a8}
+html:not([data-theme="light"]) li{border-bottom:1px solid #3a2f29}
+html:not([data-theme="light"]) li b{color:#d7b9a8}
+html:not([data-theme="light"]) .meta{background:#352a24;color:#d7b9a8}
+html:not([data-theme="light"]) summary::after{color:#b59a8a}
+html:not([data-theme="light"]) h3{color:#f3e6dc}
+html:not([data-theme="light"]) .empty{color:#b59a8a}
+}
+#tg{background:none;border:1px solid #fff9;color:#fff;border-radius:20px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;float:right}
+#q{width:100%;margin-top:10px;padding:10px 12px;border:0;border-radius:10px;font:inherit;font-size:16px;box-sizing:border-box}
+#cats{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px;scrollbar-width:none}
+#cats a{white-space:nowrap;color:#fff;text-decoration:none;background:#ffffff26;padding:6px 12px;border-radius:16px;font-size:14px}
+header{padding-top:12px}
+header h1{padding-right:90px}
+</style></head><body>
+<header><button id="tg">Тема</button><h1>Меню бара</h1><input id="q" type="search" placeholder="Поиск: название или ингредиент"><nav id="cats"><a href="#s0">Сезонные напитки</a><a href="#s1">Черный кофе</a><a href="#s2">Кофе с молоком</a><a href="#s3">Кофе на сливках</a><a href="#s4">Какао и матча</a><a href="#s5">Чайные коктейли</a><a href="#s6">Чаи</a><a href="#s7">Смузи, лимонады, фреш</a><a href="#s8">Коктейли и алкоголь</a><a href="#s9">Настойки</a><a href="#s10">Заготовки</a></nav></header>
+<main><section id="s0"><h2>Сезонные напитки</h2><details><summary><span class="name">Капучино пряная груша 0,2/0,3</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Молоко</span><b>150/220 мл</b></li><li><span>Сироп груша</span><b>20/40 гр</b></li><li><span>Корица</span><b></b></li><li><span>Эспрессо</span><b>1/2 шота</b></li></ul>
+
+<div class="meta"></div></div></details><details><summary><span class="name">Бабл ти груша-корица 0,3/0,6</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Молоко</span><b>200/400 мл</b></li><li><span>Пф чай эрл грей</span><b>70/140 мл</b></li><li><span>Сироп груша</span><b>30/50 мл</b></li><li><span>Корица</span><b></b></li><li><span>Тапиока</span><b>30/50 гр</b></li></ul>
+
+<div class="meta"></div></div></details><details><summary><span class="name">Бабл ти цитрусовый улун 0,3/0,6</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Молоко</span><b>200/400 мл</b></li><li><span>Пф чай улун</span><b>70/140 мл (10 гр улуна на 800 воды)</b></li><li><span>Пюре мандарин</span><b>10/20 гр</b></li><li><span>Тапиока</span><b>30/50 гр</b></li></ul>
+
+<div class="meta"></div></div></details><details><summary><span class="name">Какао жгучий апельсин 0,3/0,6</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Пф какао</span><b>60/120 гр</b></li><li><span>Банановое молоко</span><b>190/400 мл</b></li><li><span>Апельсиновый перец</span><b>2 гр</b></li></ul>
+
+<div class="meta"></div></div></details><details><summary><span class="name">Какао 18+ 0,3</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Пф какао</span><b>60/120 гр</b></li><li><span>Банановое молоко</span><b>190/400 мл</b></li><li><span>Ликер айриш крим</span><b>40 мл</b></li></ul>
+
+<div class="meta"></div></div></details></section><section id="s1"><h2>Черный кофе</h2><details><summary><span class="name">ФИЛЬТР КОФЕ</span>
+<span class="comp">Зерно/ вода</span></summary>
+<div class="body"><p class="desc">фильтр - это черный кофе, который мы варим через капельную кофеварку, благодаря такому способу заваривания, кофе более ярче раскрывает вкус и аромат</p>
+<ul><li><span>Зерно под фильтр</span><b>120 гр</b></li><li><span>Вода</span><b>1,7 л +50 мл после приготовления</b></li></ul>
+
+<div class="meta">Выход: 200/300 мл · Время приготовления: 2 мин</div></div></details><details><summary><span class="name">ЭСПРЕССО</span>
+<span class="comp">Зерно эспрессо 2 шота</span></summary>
+<div class="body"><p class="desc">крепкий, насыщенный, черный кофе</p>
+<ul><li><span>Зерно под эспрессо</span><b>18 гр</b></li><li><span>Вода</span><b></b></li></ul>
+
+<div class="meta">Выход: 50 мл · Время приготовления: 2 мин</div></div></details><details><summary><span class="name">АМЕРИКАНО</span>
+<span class="comp">Зерно эспрессо 1 шот/2 шота, вода</span></summary>
+<div class="body"><p class="desc">напиток на основе эспрессо, который разбавлен водой</p>
+<ul><li><span>Эспрессо</span><b>24/36 гр</b></li><li><span>Вода</span><b></b></li></ul>
+
+<div class="meta">Выход: 200/300 мл · Время приготовления: 2 мин</div></div></details><details><summary><span class="name">ХАРИО V60</span>
+<span class="comp">Зерно эспрессо, вода</span></summary>
+<div class="body"><p class="desc">альтернативный способ заваривания черного кофе, с насыщенным, сбалансированным вкусом</p>
+<ul><li><span>Зерно под фильтр</span><b>24 гр</b></li><li><span>Вода</span><b>360 мл</b></li></ul>
+
+<div class="meta">Выход: 300 мл · Время приготовления: 10-15 мин</div></div></details><details><summary><span class="name">БАМБЛ</span>
+<span class="comp">Эспрессо 1/2 шот, апельсиновый фреш, карамельный сироп</span></summary>
+<div class="body"><p class="desc">напиток с насыщенным вкусом, сочетающим кофейную горчинку и сладость спелой вишни</p>
+<ul><li><span>Апельсиновый фреш</span><b>200/400 мл</b></li><li><span>Сироп карамель</span><b>10/20 мл</b></li><li><span>Эспрессо</span><b>24/36 гр</b></li><li><span>Лед</span><b></b></li><li><span>Вишневый Бамбл</span><b></b></li><li><span>Эспрессо</span><b>24/36 гр</b></li><li><span>Вишневый Сок</span><b>200/400 мл</b></li><li><span>Сироп карамель</span><b>10/20 гр</b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 5 мин</div></div></details><details><summary><span class="name">КОФЕ ТОНИК</span>
+<span class="comp">Шот эспрессо, тоник, микс кислот: сахарный сироп, лимонка</span></summary>
+<div class="body">
+<ul><li><span>Тоник</span><b>200/400 мл</b></li><li><span>Микс кислот</span><b>15/30 мл</b></li><li><span>Эспрессо</span><b>24/36 гр</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 2 мин</div></div></details></section><section id="s2"><h2>Кофе с молоком</h2><details><summary><span class="name">КАПУЧИНО 0,2/0,3</span>
+<span class="comp">Эспрессо 1 шот/2 шота, молоко</span></summary>
+<div class="body"><p class="desc">кофейный напиток на основе эспрессо. Сбалансированный вкус кофе и молока.</p>
+<ul><li><span>Эспрессо</span><b>24/36 гр</b></li><li><span>Молоко</span><b>150/220 мл</b></li></ul>
+
+<div class="meta">Выход: 200/300 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">ЛАТТЕ 0,3/0,6</span>
+<span class="comp">Эспрессо 1 шот/2 шота, молоко</span></summary>
+<div class="body"><p class="desc">более молочный кофейный напиток на основе эспрессо. Подойдет для тех, кто не любит яркий вкус кофе</p>
+<ul><li><span>Эспрессо</span><b>24/36 гр</b></li><li><span>Молоко</span><b>220/440 мл</b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">ФЛЕТ УАЙТ</span>
+<span class="comp">Эспрессо 2 шота, молоко</span></summary>
+<div class="body"><p class="desc">самый насыщенный по вкусу молочный напиток на основе эспрессо</p>
+<ul><li><span>Эспрессо</span><b>18 гр</b></li><li><span>Молоко</span><b>150 мл</b></li></ul>
+
+<div class="meta">Выход: 200 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">ЛАТТЕ СОЛЕНАЯ КАРАМЕЛЬ 0,3/0,6</span>
+<span class="comp">Эспрессо 1 шот/2 шота, соленая карамель, молоко</span></summary>
+<div class="body"><p class="desc">крафтовая соленая карамель в сочетании с молочным кофейным напитком. Кофе получается в меру сладким</p>
+<ul><li><span>Эспрессо</span><b>24/36 гр</b></li><li><span>Молоко</span><b>220/440 мл</b></li><li><span>Соленая карамель</span><b>30/50 гр</b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">ЛАТТЕ ХАЛВА 0,3/0,6</span>
+<span class="comp">Эспрессо 1 шот/2 шота, сироп халва, молоко</span></summary>
+<div class="body"><p class="desc">латте с добавлением сиропа, который готовят наши бариста на основе фундучного сиропа и халвы</p>
+<ul><li><span>Эспрессо</span><b>24/36гр</b></li><li><span>Молоко</span><b>220/440 мл</b></li><li><span>Сироп халва</span><b>30/50 гр</b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">ЛАТТЕ СЫРНЫЙ 0,3/0,6</span>
+<span class="comp">Эспрессо 1 шот/2 шота, сироп халва, молоко</span></summary>
+<div class="body"><p class="desc">латте с добавлением концентрированного порошка из натурального сыра Чеддер</p>
+<ul><li><span>Эспрессо</span><b>24/36</b></li><li><span>Молоко</span><b>220/440 мл</b></li><li><span>Порошок Чеддер</span><b>10/20 гр</b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">МОККО</span>
+<span class="comp">Эспрессо 1/2 шот, сливки, какао порошок, молочный шоколад, молоко</span></summary>
+<div class="body"><p class="desc">Мягкая ароматная нота с легкой горчинкой и молочным вкусом</p>
+<ul><li><span>Эспрессо</span><b>24/36гр</b></li><li><span>Сливки</span><b>30/60 мл</b></li><li><span>Какао порошок</span><b>3/7 гр</b></li><li><span>Молочный шоколад</span><b>20/40 гр</b></li><li><span>Молоко</span><b>190/380</b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления 5 мин.</div></div></details></section><section id="s3"><h2>Кофе на сливках</h2><details><summary><span class="name">РАФ ВАНИЛЬНЫЙ</span>
+<span class="comp">Эспрессо 1 шот/2 шота, сироп ваниль, сливки</span></summary>
+<div class="body"><p class="desc">кофейный напиток на сливках с крафтовым ванильным сиропом</p>
+<ul><li><span>Эспрессо</span><b>24/36 гр</b></li><li><span>Сливки</span><b>220/440 мл</b></li><li><span>Сироп ваниль</span><b>30/60 гр</b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">РАФ ЦИТРУСОВЫЙ</span>
+<span class="comp">Эспрессо 1 шот/2 шота, цитрусовый сироп, сливки</span></summary>
+<div class="body"><p class="desc">кофе на сливках с насыщенным цитрусовым вкусом</p>
+<ul><li><span>Эспрессо</span><b>24/36 гр</b></li><li><span>Сливки</span><b>220/440 мл</b></li><li><span>Сироп цитрус</span><b>30/50 гр</b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">РАФ ЧЕРНИЧНЫЙ</span>
+<span class="comp">Эспрессо 1 шот/2 шота, топинг черника, сливки</span></summary>
+<div class="body"><p class="desc">сливочный кофе с ярко-выраженным вкусом черники</p>
+<ul><li><span>Эспрессор</span><b>24/36 гр</b></li><li><span>Сливки</span><b>220/440 мл</b></li><li><span>Топинг черника</span><b>30/50 гр</b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">РАФ ФИСТАШКА</span>
+<span class="comp">Эспрессо 1 шот/2 шота, сливки, порошок фисташка</span></summary>
+<div class="body">
+<ul><li><span>Эспрессор</span><b>24/36 гр</b></li><li><span>Сливки</span><b>220/440 мл</b></li><li><span>Порошок Фисташка</span><b>10/20 гр</b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 3 мин</div></div></details></section><section id="s4"><h2>Какао и матча</h2><details><summary><span class="name">МАТЧА ЛАТТЕ</span>
+<span class="comp">Матча голубая/зеленая, молоко кокосовое/молоко миндальное</span></summary>
+<div class="body"><p class="desc">молочный напиток на основе порошка из молодых чайных листьев в сочетании с кокосовым или миндальным молоком. Матча бывает зеленая и голубая, зеленая - бодрящая, голубая - успокаивающая</p>
+<ul><li><span>Матча голубая/зеленая</span><b>1,5/2/4 гр</b></li><li><span>Кокосовое/Миндальное молоко</span><b>150/220/440 мл</b></li></ul>
+
+<div class="meta">Выход: 200/300/600 мл · Время приготовления: 4 мин</div></div></details><details><summary><span class="name">БАМБЛ МАТЧА</span>
+<span class="comp">Матча зеленая, апельсиновый фреш, карамельный сироп</span></summary>
+<div class="body"><p class="desc">зеленая матча с насыщенным вкусом апельсинового фреша в дополнении с карамельным сиропом</p>
+<ul><li><span>Матча</span><b>2/4 гр</b></li><li><span>Апельсиновый фреш</span><b>200/400 мл</b></li><li><span>Карамельнй сироп</span><b>10/20 мл</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 5 мин</div></div></details><details><summary><span class="name">КАКАО</span>
+<span class="comp">Заготовка какао, молоко, ванильный сироп/ без сиропа</span></summary>
+<div class="body"><p class="desc">нежный какао на основе молока и сливок с дабалением ванильного сиропа</p>
+<ul><li><span>Заготовка какао</span><b>60/120 гр</b></li><li><span>Молоко</span><b>190/400 мл</b></li><li><span>Сироп ваниль</span><b>10/20 мл</b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">МАТЧА ТОНИК</span>
+<span class="comp">Матча зеленая, тоник, микс кислот: сахарный сироп и лимонка</span></summary>
+<div class="body">
+<ul><li><span>Матча</span><b>2/4 гр</b></li><li><span>Тоник</span><b>200/400 мл</b></li><li><span>Микс кислот</span><b>15/30 мл</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 2 мин</div></div></details><details><summary><span class="name">КАКАО ЧЕРРИ БРЕНДИ</span>
+<span class="comp">какао, сливки, сухой концентрат вишни с бренди, молоко</span></summary>
+<div class="body">
+<ul><li><span>Заготовка какао</span><b>60/120 гр</b></li><li><span>Молоко</span><b>190/400 мл</b></li><li><span>Порошок черри бренди</span><b>10/20 гр</b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 3 мин · Цена: 250/380.</div></div></details></section><section id="s5"><h2>Чайные коктейли</h2><details><summary><span class="name">МАЛИНА-ШАЛФЕЙ</span>
+<span class="comp">Малиновое варенье, шалфей, каркаде</span></summary>
+<div class="body"><p class="desc">в меру сладкий чай с добавлением малинового варенья и насыщенным ароматом шалфея</p>
+<ul><li><span>Малиновое варенье</span><b>50/100 гр</b></li><li><span>Шалфей</span><b>8/15 гр</b></li><li><span>Каркаде</span><b>4/8 гр</b></li><li><span>Вода</span><b></b></li></ul>
+
+<div class="meta">Выход: 500/900 мл · Время приготовления: 6 мин</div></div></details><details><summary><span class="name">АПЕЛЬСИН С ИМБИРЕМ</span>
+<span class="comp">Апельсиновый фреш, имбирный фреш, мед, лимонка, эрл-грей</span></summary>
+<div class="body"><p class="desc">цитрусовый, имбирный чай на основе эрл-грея в сочетании с медом</p>
+<ul><li><span>Апельсиновый фреш</span><b>200/400 мл</b></li><li><span>Имбирный фреш</span><b>15/30 мл</b></li><li><span>Эрл-грей</span><b>3/5 мл</b></li><li><span>Мед</span><b>30/60 гр</b></li><li><span>Лимонный концентрат</span><b>20/40 мл</b></li><li><span>Долька апельсина</span><b>10 гр</b></li><li><span>Вода</span><b></b></li></ul>
+
+<div class="meta">Выход: 500/900 мл · Время приготовления: 6 мин</div></div></details><details><summary><span class="name">ОБЛЕПИХОВЫЙ С МЕДОМ</span>
+<span class="comp">Облепиха свежемороженая, мед, сахарный сироп, эрл-грей</span></summary>
+<div class="body"><p class="desc">чайный коктейль с легкой кислинкой от ягод облепихи в сочетании с медом и чаем эрл-грей</p>
+<ul><li><span>Облепиха</span><b>100/200 гр</b></li><li><span>Сахарный сироп</span><b>20/40 мл</b></li><li><span>Эрл-грей</span><b>3/5 мл</b></li><li><span>Мед</span><b>30/60 гр</b></li><li><span>Вода</span><b></b></li></ul>
+
+<div class="meta">Выход: 500/900 мл · Время приготовления: 6 мин</div></div></details><details><summary><span class="name">БАБЛ ТИ ГОРЯЧИЙ</span>
+<span class="comp">Ассам, молоко, карамельные шарики тапиоки, карамельный сироп</span></summary>
+<div class="body"><p class="desc">черный чай в сочетании с молоком и карамельными шариками тапиоки</p>
+<ul><li><span>Тапиока ПФ</span><b>30/50 гр</b></li><li><span>Карамельный сироп</span><b>30/50 гр</b></li><li><span>Молоко</span><b>200/400 мл</b></li><li><span>Загатовка эрл-грея</span><b>80/160 мл</b></li><li><span>Стакан с собой</span><b>300/600</b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">БАБЛ ТИ ХОЛОДНЫЙ</span>
+<span class="comp">Ассам, молоко, карамельные шарики тапиоки, карамельный сироп</span></summary>
+<div class="body"><p class="desc">черный чай в сочетании с молоком и карамельными шариками тапиоки</p>
+<ul><li><span>Тапиока ПФ</span><b>30/50 гр</b></li><li><span>Карамельный сироп</span><b>30/50 гр</b></li><li><span>Молоко</span><b>150/300 мл</b></li><li><span>Загатовка эрл-грея</span><b>70/140 мл</b></li><li><span>Стакан с собой</span><b>300/600</b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 3 мин</div></div></details></section><section id="s6"><h2>Чаи</h2><details><summary><span class="name">АССАМ</span>
+<span class="comp">Ассам</span></summary>
+<div class="body"><p class="desc">классический черный чай и ничего больше</p>
+<ul><li><span>Ассам</span><b>3/5 гр</b></li><li><span>Вода</span><b></b></li></ul>
+
+<div class="meta">Выход: 500/900 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">СЕНЧА</span>
+<span class="comp">Санча</span></summary>
+<div class="body"><p class="desc">классический зеленый чай</p>
+<ul><li><span>Сенча</span><b>3/5 гр</b></li><li><span>Вода</span><b></b></li></ul>
+
+<div class="meta">Выход: 500/900 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">ЭРЛ-ГРЕЙ</span>
+<span class="comp">Эрл грей</span></summary>
+<div class="body"><p class="desc">черный насыщнный чай со вкусом бергамота</p>
+<ul><li><span>Эрл-грей</span><b>3/5 гр</b></li><li><span>Вода</span><b></b></li></ul>
+
+<div class="meta">Выход: 500/900 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">ТРАВЯНОЙ С ИМБИРЕМ</span>
+<span class="comp">Травяной с имбирем</span></summary>
+<div class="body"><p class="desc">чай из сбора трав, обладает ярко выраженным вкусом имбиря, полезный чай</p>
+<ul><li><span>Травяной с лимоном и ибмирем</span><b>4/8 гр</b></li><li><span>Вода</span><b></b></li></ul>
+
+<div class="meta">Выход: 500/900 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">МАЛИНА-МЯТА</span>
+<span class="comp">Малина-мята</span></summary>
+<div class="body"><p class="desc">травяной ягодно-фруктовый сбор на основе каркаде с насыщенным вкусом малины</p>
+<ul><li><span>Малина-мята</span><b>7/12 гр</b></li><li><span>Вода</span><b></b></li></ul>
+
+<div class="meta">Выход: 500/900 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">АЛЬПИЙСКИЙ ЛУГ</span>
+<span class="comp">Альпийский луг</span></summary>
+<div class="body"><p class="desc">листовой чай на основе каркаде со вкусом альпийских трав, обладает свойствами очищения и восстановления организма</p>
+<ul><li><span>Альпийский луг</span><b>7/12 гр</b></li><li><span>Вода</span><b></b></li></ul>
+
+<div class="meta">Выход: 500/900 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">ТЕГУАНИНЬ</span>
+<span class="comp">Тегуанинь</span></summary>
+<div class="body"><p class="desc">чай обладает свежим, ненавязчивым вкусом и заворжаивающими нотам цветущей сирени</p>
+<ul><li><span>Тегуанинь</span><b>3/5 гр</b></li><li><span>Вода</span><b></b></li></ul>
+
+<div class="meta">Выход: 500/900 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">ПУЭР</span>
+<span class="comp">Пуэр</span></summary>
+<div class="body"><p class="desc">тонизирующий чай с глубоким и насыщенным вкусом, в котором чувствуется сладость и &quot;землистость&quot;</p>
+<ul><li><span>Пуэр</span><b>7/12 гр</b></li><li><span>Вода</span><b></b></li></ul>
+
+<div class="meta">Выход: 500/900 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">ГРЕЧИШНЫЙ ЧАЙ</span>
+<span class="comp">Гречишный чай</span></summary>
+<div class="body"><p class="desc">насыщенный вкус с легкой горчинкой и приятный аромат, напоминающий запах овсяного печенья</p>
+<ul><li><span>Гречишный чай</span><b>25/35 гр</b></li><li><span>Вода</span><b></b></li></ul>
+
+<div class="meta">Выход: 500/900 мл · Время приготовления: 5 мин</div></div></details><details><summary><span class="name">РОЙБУШ</span>
+<span class="comp">Ройбуш</span></summary>
+<div class="body"><p class="desc">ройбуш отличается сладковатым вкусом и древесно-ореховым ароматом</p>
+<ul><li><span>Ройбуш</span><b>7/12 гр</b></li><li><span>Вода</span><b></b></li></ul>
+
+<div class="meta">Выход: 500/900 мл · Время приготовления: 8 мин</div></div></details></section><section id="s7"><h2>Смузи, лимонады, фреш</h2><details><summary><span class="name">СМУЗИ КЛУБНИКА-БАНАН</span>
+<span class="comp">Клубника свежемороженая, банан, вода</span></summary>
+<div class="body"><p class="desc">плотный смузи с ярким вкусом мороженной клубники и свежего банана</p>
+<ul><li><span>Банан</span><b>1/2 шт</b></li><li><span>Клубника</span><b>100/200 мл</b></li><li><span>Вода</span><b></b></li></ul>
+
+<div class="meta">Выход: 300/600 мл · Время приготовления: 4 мин</div></div></details><details><summary><span class="name">КЛАССИЧЕСКИЙ ЛИМОНАД</span>
+<span class="comp">Апельсиновый фреш, лимонка, сахарный сироп, газировка</span></summary>
+<div class="body"><p class="desc">апельсиновый лимонад с насыщенным вкусом цитрусовых со сладким искристым послевкусием</p>
+<ul><li><span>Апельсиновый фреш</span><b>100/200 мл</b></li><li><span>Лимонный концентрат</span><b>20/40 мл</b></li><li><span>Сахарный сироп</span><b>30/60 мл</b></li><li><span>Газировка</span><b>140/350 мл</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 300/1000 мл · Время приготовления: 4 мин</div></div></details><details><summary><span class="name">ЛИМОНАД МАНГО-МАРАКУЙЯ</span>
+<span class="comp">Апельсиновый фреш, лимонка, сахарный сироп, газировка</span></summary>
+<div class="body">
+<ul><li><span>Концентрат манго</span><b>30/60 гр</b></li><li><span>Пюре маракуйя</span><b>30/60 гр</b></li><li><span>Лимонный концентрат</span><b>15/30 мл</b></li><li><span>Газировка</span><b>140/350 мл</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Время приготовления: 4 мин</div></div></details><details><summary><span class="name">ЯГОДНЫЙ ЛИМОНАД</span>
+<span class="comp">Ягодная заготовка, газировка</span></summary>
+<div class="body"><p class="desc">лимонад на основе малины, вишни, клубники в сочетании с лимоном, украшается ягодами клюквы</p>
+<ul><li><span>Ягодная заготовка</span><b>90/180 гр</b></li><li><span>Газировка</span><b>140/350 мл</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 300/1000 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">МОЛОЧНЫЙ КОКТЕЙЛЬ</span>
+<span class="comp">Мороженое ванильное/шоколадное/клубничное, молоко</span></summary>
+<div class="body">
+<ul><li><span>Ванильное/шоколадоне/клубничное мороженое</span><b>100 гр</b></li><li><span>Молоко</span><b>180 мл</b></li></ul>
+
+<div class="meta">Выход: 300 мл · Время приготовления: 4 мин</div></div></details><details><summary><span class="name">ЛИМОНАД ЩАВЕЛЬ-ЛАЙМ</span>
+<span class="comp">Основа щавель-лайм, газировка</span></summary>
+<div class="body"><p class="desc">освежающий напиток, который гармонично объединяет травянистую свежесть зелени и яркую цитрусовую кислинку</p>
+<ul><li><span>Основа Щавель-лайм</span><b>40/100 гр</b></li><li><span>Газировка</span><b>170/450 мл</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 400/1000 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">ЛИМОНАД СМОРОДИНА-ТИМЬЯН-ГРУША</span>
+<span class="comp">Основа сироп смородина, кордиал тимьяг-груша,лимонный концентрат,газировка</span></summary>
+<div class="body"><p class="desc">многогранный напиток балансирующий между сладостью, терпкостью и свежестью. Он объединяет ягодную глубину, пряные травяные ноты и фруктовую мягкость</p>
+<ul><li><span>Сироп Casis ODK</span><b>20/50 гр</b></li><li><span>Кордиал C.O.D.E тимьян-груша</span><b>20/50 гр</b></li><li><span>Лимонный концентрат</span><b>10/25 гр</b></li><li><span>Газировка</span><b>170/450 мл</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 400/1000 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">РУССКИЙ ЛИМОНАД</span>
+<span class="comp">Основа сироп малина, кордиал Павлова,лимонный концентрат,газировка</span></summary>
+<div class="body"><p class="desc">десертный, освежающий напиток. Он сочетает в себе ягодную сладость и легкую цитрусовую кислинку</p>
+<ul><li><span>Сироп малина ODK</span><b>20/50 гр</b></li><li><span>Кордиал C.O.D.E Павлова</span><b>20/50 гр</b></li><li><span>Лимонный концентрат</span><b>10/25 гр</b></li><li><span>Газировка</span><b>170/450 мл</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 400/1000 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">ЛИМОНАД ГРЕЙПФРУТ-БУЗИНА</span>
+<span class="comp">Основа грейпфрут-бузина, газировка</span></summary>
+<div class="body"><p class="desc">освежающий, сбалансированный напиток, который объединяет терпкую цитрусовую горчинку розового грейпфрута с утонченной, мягкой цветочно-ягодной сладостью бузины</p>
+<ul><li><span>Основа грейпфрут-бузина</span><b>40/100 гр</b></li><li><span>Газировка</span><b>170/450 мл</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 400/1000 мл · Время приготовления: 3 мин</div></div></details><details><summary><span class="name">ЛИМОНАД КЛЮКВА-ГРАНАТОВОЕ ВИНО</span>
+<span class="comp">Концентрат клюква, кордиал гранатовое вино, газировка</span></summary>
+<div class="body"><p class="desc">освежающий, сбалансированный напиток, который объединяет терпкую цитрусовую горчинку розового грейпфрута с утонченной, мягкой цветочно-ягодной сладостью бузины</p>
+<ul><li><span>Концентрат клюква</span><b>30/60 гр</b></li><li><span>Кордиал гранатовое-вино</span><b>20/50 гр</b></li><li><span>Газировка</span><b>170/450 мл</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 400/1000 мл · Время приготовления: 3 мин</div></div></details></section><section id="s8"><h2>Коктейли и алкоголь</h2><details><summary><span class="name">АПЕРОЛЬ ШПРИЦ</span>
+<span class="comp">Вино игристое, апероль, апельсин,газировка</span></summary>
+<div class="body"><p class="desc">искристый, цитрусовый алькогольный коктейль с добавлением долек апельсина</p>
+<ul><li><span>Апероль шприц</span><b>50 мл</b></li><li><span>Хаус игристое</span><b>100 мл</b></li><li><span>Газировка</span><b>50 мл</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 300 мл · Время приготовления: 4 мин</div></div></details><details><summary><span class="name">НЕГРОНИ</span>
+<span class="comp">Мартини фиеро, красный вермут, джин</span></summary>
+<div class="body"><p class="desc">классический коктейль с характерной горчинкой, в котором сочетаются вкусы можжевеловых ягод и красного вермута</p>
+<ul><li><span>Вермут мартини красный</span><b>40 мл</b></li><li><span>Вермут пунт э мес</span><b>40 мл</b></li><li><span>Джин</span><b>40 мл</b></li><li><span>Долька апельсина</span><b>30 гр</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 200 мл · Время приготовления: 4 мин</div></div></details><details><summary><span class="name">ПАЛОМА С БУЗИНОЙ</span>
+<span class="comp">Текила, основа грейпфру-бузина, газировка</span></summary>
+<div class="body">
+<ul><li><span>Текила</span><b>40 мл</b></li><li><span>Основа PD грейпфрут-бузина</span><b>30 гр</b></li><li><span>Газировка</span><b>170 мл</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 300 мл</div></div></details><details><summary><span class="name">ДЖИН ТОНИК ЩАВЕЛЬ-ОГУРЕЦ</span>
+<span class="comp">Джин,основа щавель-лайм,сироп огурец,тоник,огурец</span></summary>
+<div class="body">
+<ul><li><span>Джин</span><b>40 мл</b></li><li><span>Основа PD щавель-лайм</span><b>20 гр</b></li><li><span>Сироп ODK огурец</span><b>20 гр</b></li><li><span>Тоник</span><b>110 мл</b></li><li><span>Огурец</span><b>20 гр</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 300 мл · Время приготовления: 4 мин</div></div></details><details><summary><span class="name">ФИЗЗ НА ГРАНАТЕ И КЛЮКВЕ</span>
+<span class="comp">Кордиал гранатовое, концентрат клюква, водка</span></summary>
+<div class="body">
+<ul><li><span>Кордиал гранатовое вино</span><b>20 гр</b></li><li><span>Концентрат клюква</span><b>20 гр</b></li><li><span>Водка</span><b>40 мл</b></li><li><span>Газировка</span><b>110 мл</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 300 мл · Время приготовления: 4 мин</div></div></details><details><summary><span class="name">ВИСКИ АБРИКОС-ТАБАК</span>
+<span class="comp">Кордиал табак-инжир, концентрат абрикос, лимонка, виски</span></summary>
+<div class="body">
+<ul><li><span>Кордиал табак-инжир</span><b>20 гр</b></li><li><span>Концентрат абрикос</span><b>20 гр</b></li><li><span>Лимонка</span><b>10 мл</b></li><li><span>Виски</span><b>40 мл</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 200 мл · Время приготовления: 4 мин</div></div></details><details><summary><span class="name">МОХИТО ВЫСОКО</span>
+<span class="comp">Ром, мята, лайм</span></summary>
+<div class="body">
+<ul><li><span>Лайм</span><b>1/2 (шт)</b></li><li><span>Мята</span><b>10 гр</b></li><li><span>Ром</span><b>50 мл</b></li><li><span>Сахарный сироп</span><b>15 мл</b></li><li><span>Газированая вода</span><b>130 мл</b></li><li><span>Лед</span><b>фраппе</b></li></ul>
+<h3>Как готовить</h3><p class="method">Разрезаем лайм на 4 дольки. 3 дольки разминаем с помощью мадлера, перекладываем в стакан 0,6, наполовину заполняем стакан фраппе, добавлем все ингридиенты и украшаем долькой лайма.</p>
+<div class="meta">Выход: 600 мл · Время приготовления: 4 мин</div></div></details><details><summary><span class="name">МАЙ-ТАЙ</span>
+<span class="comp">Ром, трипл-сек, ананасовый сок, малиновый сироп</span></summary>
+<div class="body"><p class="desc">крепкий ром и ликер в сочетании с ананасовым соком и ярким вкусом малины</p>
+<ul><li><span>Ликер трипл сек</span><b>20 мл</b></li><li><span>Ром</span><b>40 мл</b></li><li><span>Сироп малина</span><b>15 мл</b></li><li><span>Ананасовый сок</span><b>150 мл</b></li><li><span>Лед</span><b></b></li></ul>
+
+<div class="meta">Выход: 300 мл · Время приготовления: 4 мин</div></div></details><details><summary><span class="name">ГЛИНТВЕЙН</span>
+<span class="comp">апельсиновый фреш, красное вино, специи</span></summary>
+<div class="body"><p class="desc">согревающий, ароматный напиток на основе специй и красного вина</p>
+<ul><li><span>Порошок котани</span><b>5/7 гр</b></li><li><span>Апельсиновый фреш</span><b>60/100 мл</b></li><li><span>Нуволе красное</span><b>120/200 мл</b></li><li><span>Долька апельсина</span><b>20 гр</b></li></ul>
+
+<div class="meta">Выход: 200/350 мл</div></div></details><details><summary><span class="name">ГОРЯЧИЙ АПЕЛЬСИН</span>
+<span class="comp">ром, малиновый сироп, аплеьсиновый фреш, варенье, лимонка</span></summary>
+<div class="body"><p class="desc">согревающий ароматный напиток на основе аплеьсинового фреша с ромом и нотками сладкой малины</p>
+<ul><li><span>Ром</span><b>40/70 мл</b></li><li><span>Сироп малина</span><b>15/25 мл</b></li><li><span>Фреш апельсиновый</span><b>100/200 мл</b></li><li><span>Лимонный концентрат</span><b>5/10 мл</b></li><li><span>Варенье малиновое/клубничное</span><b>20/40 мл</b></li><li><span>Долька апельсина</span><b>20 гр</b></li></ul>
+
+<div class="meta">Выход: 200/350 мл · Время приготовления: 4 мин</div></div></details><details><summary><span class="name">КРАСНОЕ ВИНО</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Бокал</span><b>125 мл</b></li><li><span>Бутылка</span><b>750 мл</b></li></ul>
+
+<div class="meta"></div></div></details><details><summary><span class="name">БЕЛОЕ ВИНО</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Бокал</span><b>125 мл</b></li><li><span>Бутылка</span><b>750 мл</b></li></ul>
+
+<div class="meta"></div></div></details><details><summary><span class="name">ВОДКА</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Стопка</span><b>40 мл</b></li><li><span>Бутылка</span><b>500 мл</b></li></ul>
+
+<div class="meta"></div></div></details><details><summary><span class="name">ВИСКИ</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>рокс</span><b>40 мл</b></li></ul>
+
+<div class="meta"></div></div></details><details><summary><span class="name">КОНЬЯК</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>снифтер</span><b>40 мл</b></li></ul>
+
+<div class="meta"></div></div></details><details><summary><span class="name">ДЖИН</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>рокс</span><b>40 мл</b></li></ul>
+
+<div class="meta"></div></div></details><details><summary><span class="name">ШАМПАНСКОЕ</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>блюдце под шапманское</span><b>125 мл</b></li><li><span>бутылка</span><b>750 мл</b></li></ul>
+
+<div class="meta"></div></div></details></section><section id="s9"><h2>Настойки</h2><details><summary><span class="name">ЦИТРУС НА СВЕКЛЕ</span>
+<span class="comp">Свекла очищенная, цедра апельсина, чернослив, водка хаус</span></summary>
+<div class="body"><p class="desc">Настойка с яркими апельсиновыми нотами, приятной сладостью свеклы и мягким ароматом чернослива</p>
+<ul><li><span>Свекла очищенная</span><b>100 мл</b></li><li><span>Цедра апельсина</span><b>30гр</b></li><li><span>Чернослив</span><b>60 гр</b></li><li><span>Водка Царская</span><b>350 мл</b></li></ul>
+
+<div class="meta">Время приготовления: 2 мин</div></div></details><details><summary><span class="name">ЭПЛ ПАЙ ВИСКИ</span>
+<span class="comp">Виски хаус, сок яблочный, корица, гвоздика</span></summary>
+<div class="body"><p class="desc">Ароматный напиток с насыщенными яблочными нотами , теплым пряным послевкусием корицы и гвоздики, приготовленный на основе качественного виски и яблочного сока</p>
+<ul><li><span>Виски</span><b>250 мл</b></li><li><span>Сок яблочный</span><b>250 мл</b></li><li><span>Корица палочки</span><b>1 шт</b></li><li><span>Гвоздика соцветия</span><b>5 головок</b></li></ul>
+
+<div class="meta">Время приготовления: 2 мин</div></div></details><details><summary><span class="name">ЯГОДЫ НА ДЖИНЕ</span>
+<span class="comp">Брусника с/м, барбарис конфеты, мед, джин</span></summary>
+<div class="body"><p class="desc">Насыщенный напиток с яркими оттенками брусники и барбариса, подчекнутый мягкой сладостью меда и терпкостью джина</p>
+<ul><li><span>Брусника с/м</span><b>100 гр</b></li><li><span>Барбарис конфета</span><b>5 шт</b></li><li><span>Мед цветочный</span><b>50 гр</b></li><li><span>Джин Хопперс</span><b>350 мл</b></li></ul>
+
+<div class="meta">Время приготовления: 2 мин</div></div></details><details><summary><span class="name">ХРЕНОВУХА НА МЕДУ</span>
+<span class="comp">Хрен, водка хаус, мед</span></summary>
+<div class="body"><p class="desc">Традиционный русский напиток с ярко выраженным вкусом хрена, смягченным натуральной сладостью меда, приготовленный на основе чистой русской водки</p>
+<ul><li><span>Хрен столовый</span><b>80 гр</b></li><li><span>Водка Царская</span><b>400 мл</b></li><li><span>Мед цветочный</span><b>70 гр</b></li></ul>
+
+<div class="meta">Время приготовления: 2 мин</div></div></details><details><summary><span class="name">ОБЛЕПИХА НА МЕДУ</span>
+<span class="comp">Облепиха с/м, мед, водка</span></summary>
+<div class="body"><p class="desc">ароматный напиток с насыщенным вкусом облепихи и легкой сладостью меда</p>
+<ul><li><span>Облепиха с/м</span><b>80 гр</b></li><li><span>Мед цветочный</span><b>70 гр</b></li><li><span>Водка Царская</span><b>400 мл</b></li></ul>
+
+<div class="meta">Время приготовления: 2 мин</div></div></details></section><section id="s10"><h2>Заготовки</h2><details><summary><span class="name">Ванильный сироп</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Сахар </span><b>300 гр</b></li><li><span>Сахар ванильный </span><b> 200гр</b></li><li><span>Кипяток</span><b>250 мл</b></li></ul>
+<h3>Как готовить</h3><p class="method">В блендер добавляем 300 гр сахара, 300гр ванильного сахара-300гр, 250 гр кипятка, взбиваем 2 раза. Даем остыть и переливаем в диспенсер. 
+ОБЯЗАТЕЛЬНО: записываем выход заготовки в производство</p>
+<div class="meta"></div></div></details><details><summary><span class="name">Сахарный сироп</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Сахар</span><b>350гр</b></li><li><span>Кипяток</span><b>350</b></li></ul>
+<h3>Как готовить</h3><p class="method">В блендер добавляем сахар и кипятка, взбиваем 2 раза. Даем остыть и переливаем в диспенсер</p>
+<div class="meta"></div></div></details><details><summary><span class="name">Ягодная заготовка</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Варень малина</span><b>380 гр</b></li><li><span>Варенье клубник</span><b>380 гр</b></li><li><span>Вишня с/м</span><b>200 гр</b></li><li><span>Лимонный концентрат</span><b>270 гр</b></li></ul>
+<h3>Как готовить</h3><p class="method">В блендер добавляем малиновое, клубничное варенье,свежемороженную вишню и лимонный концентрат. Перебиваем до однородной массы (раза 4-5). Переливаем в диспенсер, через мелкое сито с воронкой. 
+ОБЯЗАТЕЛЬНО: записываем выход заготовки в производства и маркируем дату приготовления и дату списания на диспенсере</p>
+<div class="meta"></div></div></details><details><summary><span class="name">Имбирная заготовка</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Имбирь (свежий) </span><b> 100 гр</b></li><li><span>Вода фильтрованная </span><b> 200 гр</b></li></ul>
+<h3>Как готовить</h3><p class="method">В блендер добавляем порезанный дольками имбирь, заливаем фильтрованной водой. Перебиваем и переливаем в диспенсер через сито 
+ОБЯЗАТЕЛЬНО: записываем выход заготовки в производства и маркируем дату приготовления и дату списания на диспенсере</p>
+<div class="meta"></div></div></details><details><summary><span class="name">Цитрусовая заготовка</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Цедра апельсина </span><b> 200 гр</b></li><li><span>Апельсиновый фреш </span><b> 300 гр</b></li><li><span>Сахар </span><b> 230 гр</b></li><li><span>Кипяток </span><b> 200 гр</b></li></ul>
+<h3>Как готовить</h3><p class="method">В блендер добавляем цедру апельсина, апельсиновый фреш, сахар и кипяток. Перебиваем все в блендере. Далее, переливаем через большое сито в сотейник, провариваем 5 минут на индукции с мощностью 500 ед. Даем остыть, переливаем через сито в диспенсер. 
+ОБЯЗАТЕЛЬНО: записываем выход заготовки в производство и маркируем дату и приготовления и дату списания на диспенсере</p>
+<div class="meta"></div></div></details><details><summary><span class="name">Соленая карамель</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Сахар </span><b> 300гр</b></li><li><span>Сахарный сироп </span><b> 300 гр</b></li><li><span>Сливки 33% (кухня) </span><b> 620 гр</b></li><li><span>Масло сливочное (кухня) </span><b> 100 гр</b></li><li><span>Соль (мелкая, кухня) </span><b> 12 гр</b></li></ul>
+<h3>Как готовить</h3><p class="method">В сотейник добавляем сахар, равномерно по всей поверхности сахара вливаем сахарный сироп (НЕ ПЕРЕМЕШИВАЯ). Включаем индукцию на 1500 ставим сотейник, В большой питчер добавляем сливки, стимером доводим до кипения. Когда сахар в сотейнике на индукции начнет закипать , нужно подоэждать пока цвет кипящего сахара не станет коричневым (НЕ ПЕРЕМЕШИВАЯ). После того как сахар потомнеет, убрать сотейник на железную поверхность, потихоньку вливать туда горячие сливки перемешивая венчиком до однородной массы. Затем добавить сливочное масло и соль, все перемешать до полного растворения. Переливаем в диспенсер 
+ОБЯЗАТЕЛЬНО: записываем выход заготовки в производство и маркируем дату приготовления и дату списания на диспенсере</p>
+<div class="meta"></div></div></details><details><summary><span class="name">Заготовка Халва</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Халва </span><b> 200 гр</b></li><li><span>Фундучный сироп </span><b> 70 гр</b></li><li><span>Сахарный сироп </span><b> 170 гр</b></li></ul>
+<h3>Как готовить</h3><p class="method">В сотейнике размять халву, добавить фундучный и сахарный сироп. Поставить сотейник на индукцию на 500 ед. постоянно помешивая до однородной массы прогреваем до минимального кипения. Далее дать остыть на металлической поверхности, после перелить в диспенсер 
+ОБЯЗАТЕЛЬНО: записываем выход заготовки в производство и маркируем дату приготовления и дату списания на диспенсере</p>
+<div class="meta"></div></div></details><details><summary><span class="name">Какао заготовка</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Сливки 10% </span><b> 400 гр</b></li><li><span>Какао порошок </span><b> 50 гр</b></li></ul>
+<h3>Как готовить</h3><p class="method">Прогреть в питчере сливки (не взбивая), после засыпать какао порошок и перемешать венчиком до однородной массы. Перелить в диспенсер 
+ОБЯЗАТЕЛЬНО: маркируем дату приготовления и дату списания на диспенсере</p>
+<div class="meta"></div></div></details></section></main><script>
+(function(){var h=document.documentElement,b=document.getElementById("tg");
+try{var t=localStorage.getItem("theme");if(t)h.setAttribute("data-theme",t);}catch(e){}
+b.onclick=function(){var cur=h.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var nxt=cur==="dark"?"light":"dark";h.setAttribute("data-theme",nxt);try{localStorage.setItem("theme",nxt);}catch(e){}};
+})();
+</script><script>
+(function(){var q=document.getElementById("q");
+q.oninput=function(){var v=q.value.trim().toLowerCase();
+document.querySelectorAll("section").forEach(function(sec){var any=false;
+sec.querySelectorAll("details").forEach(function(d){var ok=!v||d.textContent.toLowerCase().indexOf(v)>-1;d.style.display=ok?"":"none";if(ok){any=true;if(v)d.open=true;}});
+sec.style.display=any?"":"none";});};
+})();
+</script></body></html>
