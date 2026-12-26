@@ -60,8 +60,9 @@ html:not([data-theme="light"]) .empty{color:#b59a8a}
 #cats a{white-space:nowrap;color:#fff;text-decoration:none;background:#ffffff26;padding:6px 12px;border-radius:16px;font-size:14px}
 header{padding-top:12px}
 header h1{padding-right:90px}
+.upd{margin:4px 0 0;font-size:13px;opacity:.75}
 </style></head><body>
-<header><button id="tg">Тема</button><h1>Меню бара</h1><input id="q" type="search" placeholder="Поиск: название или ингредиент"><nav id="cats"><a href="#s0">Сезонные напитки</a><a href="#s1">Черный кофе</a><a href="#s2">Кофе с молоком</a><a href="#s3">Кофе на сливках</a><a href="#s4">Какао и матча</a><a href="#s5">Чайные коктейли</a><a href="#s6">Чаи</a><a href="#s7">Смузи, лимонады, фреш</a><a href="#s8">Коктейли и алкоголь</a><a href="#s9">Настойки</a><a href="#s10">Заготовки</a></nav></header>
+<header><button id="tg">Тема</button><h1>Меню бара</h1><p class="upd">Обновлено: 27.12.2026</p><input id="q" type="search" placeholder="Поиск: название или ингредиент"><nav id="cats"><a href="#s0">Сезонные напитки</a><a href="#s1">Черный кофе</a><a href="#s2">Кофе с молоком</a><a href="#s3">Кофе на сливках</a><a href="#s4">Какао и матча</a><a href="#s5">Чайные коктейли</a><a href="#s6">Чаи</a><a href="#s7">Смузи, лимонады, фреш</a><a href="#s8">Коктейли и алкоголь</a><a href="#s9">Настойки</a><a href="#s10">Заготовки</a><a href="#s11">Сроки годности заготовок</a></nav></header>
 <main><section id="s0"><h2>Сезонные напитки</h2><details><summary><span class="name">Капучино пряная груша 0,2/0,3</span>
 <span class="comp"></span></summary>
 <div class="body">
@@ -479,6 +480,11 @@ header h1{padding-right:90px}
 <ul><li><span>Сливки 10% </span><b> 400 гр</b></li><li><span>Какао порошок </span><b> 50 гр</b></li></ul>
 <h3>Как готовить</h3><p class="method">Прогреть в питчере сливки (не взбивая), после засыпать какао порошок и перемешать венчиком до однородной массы. Перелить в диспенсер 
 ОБЯЗАТЕЛЬНО: маркируем дату приготовления и дату списания на диспенсере</p>
+<div class="meta"></div></div></details></section><section id="s11"><h2>Сроки годности заготовок</h2><details><summary><span class="name">Срок годности</span>
+<span class="comp"></span></summary>
+<div class="body">
+<ul><li><span>Фреш апельсиновый</span><b>3 дня</b></li><li><span>Какао</span><b>4 дня</b></li><li><span>Ягодная заготовка</span><b>5 дней</b></li><li><span>Солёная карамель</span><b>14 дней</b></li><li><span>Цитрусовая заготовка</span><b>7 дней</b></li><li><span>Имбирная заготовка</span><b>3 дня</b></li><li><span>Заготовка Халва</span><b>1 месяц</b></li><li><span>Манго-мараккуйа</span><b>14 дней</b></li><li><span>Арбузная</span><b>3 дня</b></li></ul>
+
 <div class="meta"></div></div></details></section></main><script>
 (function(){var h=document.documentElement,b=document.getElementById("tg");
 try{var t=localStorage.getItem("theme");if(t)h.setAttribute("data-theme",t);}catch(e){}
