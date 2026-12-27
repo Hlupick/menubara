@@ -581,7 +581,7 @@ html[data-theme="dark"] #alert.show{background:#3a2a1e;color:#f3e6dc;border-colo
 <span class="comp"></span></summary>
 <div class="body">
 
-<ul><li><span>Фреш апельсиновый</span><b>3 дня</b><input type="date" class="od" data-prep="Фреш апельсиновый" aria-label="Дата вскрытия"></li><li><span>Какао заготовка</span><b>4 дня</b><input type="date" class="od" data-prep="Какао заготовка" aria-label="Дата вскрытия"></li><li><span>Ягодная заготовка</span><b>5 дней</b><input type="date" class="od" data-prep="Ягодная заготовка" aria-label="Дата вскрытия"></li><li><span>Соленая карамель</span><b>14 дней</b><input type="date" class="od" data-prep="Соленая карамель" aria-label="Дата вскрытия"></li><li><span>Цитрусовая заготовка</span><b>7 дней</b><input type="date" class="od" data-prep="Цитрусовая заготовка" aria-label="Дата вскрытия"></li><li><span>Имбирная заготовка</span><b>3 дня</b><input type="date" class="od" data-prep="Имбирная заготовка" aria-label="Дата вскрытия"></li><li><span>Заготовка Халва</span><b>1 месяц</b><input type="date" class="od" data-prep="Заготовка Халва" aria-label="Дата вскрытия"></li><li><span>Манго-маракуйя</span><b>14 дней</b><input type="date" class="od" data-prep="Манго-маракуйя" aria-label="Дата вскрытия"></li></ul>
+<ul><li><span>Фреш апельсиновый</span><b>3 дня</b><input type="datetime-local" class="od" data-prep="Фреш апельсиновый" aria-label="Дата и время вскрытия"><small class="exp" data-exp="Фреш апельсиновый"></small></li><li><span>Какао заготовка</span><b>4 дня</b><input type="datetime-local" class="od" data-prep="Какао заготовка" aria-label="Дата и время вскрытия"><small class="exp" data-exp="Какао заготовка"></small></li><li><span>Ягодная заготовка</span><b>5 дней</b><input type="datetime-local" class="od" data-prep="Ягодная заготовка" aria-label="Дата и время вскрытия"><small class="exp" data-exp="Ягодная заготовка"></small></li><li><span>Соленая карамель</span><b>14 дней</b><input type="datetime-local" class="od" data-prep="Соленая карамель" aria-label="Дата и время вскрытия"><small class="exp" data-exp="Соленая карамель"></small></li><li><span>Цитрусовая заготовка</span><b>7 дней</b><input type="datetime-local" class="od" data-prep="Цитрусовая заготовка" aria-label="Дата и время вскрытия"><small class="exp" data-exp="Цитрусовая заготовка"></small></li><li><span>Имбирная заготовка</span><b>3 дня</b><input type="datetime-local" class="od" data-prep="Имбирная заготовка" aria-label="Дата и время вскрытия"><small class="exp" data-exp="Имбирная заготовка"></small></li><li><span>Заготовка Халва</span><b>1 месяц</b><input type="datetime-local" class="od" data-prep="Заготовка Халва" aria-label="Дата и время вскрытия"><small class="exp" data-exp="Заготовка Халва"></small></li><li><span>Манго-маракуйя</span><b>14 дней</b><input type="datetime-local" class="od" data-prep="Манго-маракуйя" aria-label="Дата и время вскрытия"><small class="exp" data-exp="Манго-маракуйя"></small></li></ul>
 
 <div class="meta">Изменено: 27.12.2026</div></div></details></section></main><script>
 (function(){var h=document.documentElement,b=document.getElementById("tg");
@@ -602,17 +602,24 @@ det.querySelectorAll(".seg button").forEach(function(x){x.classList.toggle("on",
 </script><script>
 (function(){
 var PREP = {"Фреш апельсиновый": 3, "Какао заготовка": 4, "Ягодная заготовка": 5, "Соленая карамель": 14, "Цитрусовая заготовка": 7, "Имбирная заготовка": 3, "Заготовка Халва": 30, "Манго-маракуйя": 14};
-var DAY = 86400000;
-function today(){ var t = new Date(); t.setHours(0,0,0,0); return t; }
-function parse(v){ var p = v.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+var HOUR = 3600000, DAY = 24*HOUR;
+function pad(n){ return (n<10?'0':'')+n; }
+function fmt(d){ return pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes()); }
+function openDate(v){ if(!v) return null; if(v.length===10) v += 'T00:00'; return new Date(v); }
 function check(){
-  var alerts = [], t = today();
+  var now = new Date(), alerts = [];
   document.querySelectorAll('input.od').forEach(function(inp){
     var name = inp.getAttribute('data-prep'), days = PREP[name];
-    if (!inp.value || !days) return;
-    var exp = new Date(parse(inp.value).getTime() + days*DAY);
-    var left = Math.round((exp - t)/DAY);
-    if (left <= 1) alerts.push(left < 0 ? name + ': срок истёк' : (left === 0 ? name + ': срок заканчивается сегодня' : name + ': срок заканчивается завтра'));
+    var exp = document.querySelector('small.exp[data-exp="'+name+'"]');
+    var o = openDate(inp.value);
+    if (!o || !days) { if (exp) exp.textContent = ''; return; }
+    var until = new Date(o.getTime() + days*DAY), rem = until - now;
+    if (exp) exp.textContent = 'до ' + fmt(until);
+    if (rem <= DAY) {
+      if (rem <= 0) alerts.push(name + ': срок истёк (' + fmt(until) + ')');
+      else { var h = Math.floor(rem/HOUR), m = Math.floor((rem%HOUR)/60000);
+        alerts.push(name + ': осталось ' + h + ' ч ' + m + ' мин (до ' + fmt(until) + ')'); }
+    }
   });
   var box = document.getElementById('alert');
   if (alerts.length) { box.className = 'show'; box.innerHTML = '<b>Внимание:</b><br>' + alerts.join('<br>'); }
@@ -627,5 +634,6 @@ document.querySelectorAll('input.od').forEach(function(inp){
   });
 });
 check();
+setInterval(check, 60000);
 })();
 </script></body></html>
