@@ -77,7 +77,7 @@ html[data-theme="dark"] .seg button.on{background:#8d6e63;color:#fff}
 html[data-theme="dark"] .od{background:#2a221e;color:#e8ddd6;border-color:#5d4037}
 html[data-theme="dark"] #alert.show{background:#3a2a1e;color:#f3e6dc;border-color:#8d6e63}
 </style></head><body>
-<header><button id="tg">Тема</button><h1>Высоко · Меню бара</h1><p class="upd">Обновлено: 27.12.2026 13:44</p><input id="q" type="search" placeholder="Поиск: название или ингредиент"><nav id="cats"><a href="#s0">Сезонные напитки</a><a href="#s1">Черный кофе</a><a href="#s2">Кофе с молоком</a><a href="#s3">Кофе на сливках</a><a href="#s4">Какао и матча</a><a href="#s5">Чайные коктейли</a><a href="#s6">Чаи</a><a href="#s7">Смузи, лимонады, фреш</a><a href="#s8">Коктейли и алкоголь</a><a href="#s9">Настойки</a><a href="#s10">Заготовки</a><a href="#s11">Сроки годности заготовок</a></nav></header>
+<header><button id="tg">Тема</button><h1>Высоко · Меню бара</h1><p class="upd">Обновлено: <span id="upd" data-utc="2026-12-27T12:45:50Z">27.12.2026 13:45</span></p><input id="q" type="search" placeholder="Поиск: название или ингредиент"><nav id="cats"><a href="#s0">Сезонные напитки</a><a href="#s1">Черный кофе</a><a href="#s2">Кофе с молоком</a><a href="#s3">Кофе на сливках</a><a href="#s4">Какао и матча</a><a href="#s5">Чайные коктейли</a><a href="#s6">Чаи</a><a href="#s7">Смузи, лимонады, фреш</a><a href="#s8">Коктейли и алкоголь</a><a href="#s9">Настойки</a><a href="#s10">Заготовки</a><a href="#s11">Сроки годности заготовок</a></nav></header>
 <main><div id="alert"></div><section id="s0"><h2>Сезонные напитки</h2><details><summary><span class="name">Капучино пряная груша 0,2/0,3</span>
 <span class="comp"></span></summary>
 <div class="body">
@@ -635,5 +635,7 @@ document.querySelectorAll('input.od').forEach(function(inp){
 });
 check();
 setInterval(check, 60000);
+var u = document.getElementById('upd');
+if (u) { var d = new Date(u.getAttribute('data-utc')); if (!isNaN(d)) u.textContent = d.toLocaleString('ru-RU', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}); }
 })();
 </script></body></html>
