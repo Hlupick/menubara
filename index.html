@@ -1,6 +1,10 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Высоко · Меню бара</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3e2723">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#faf6f2;color:#333;font-size:16px;line-height:1.4}
@@ -71,7 +75,7 @@ details:not([data-size="1"]) .s1{display:none}
 html[data-theme="dark"] .seg button{background:#2a221e;color:#d7b9a8}
 html[data-theme="dark"] .seg button.on{background:#8d6e63;color:#fff}
 </style></head><body>
-<header><button id="tg">Тема</button><h1>Высоко · Меню бара</h1><p class="upd">Обновлено: <span id="upd" data-utc="2026-12-27T12:49:40Z">27.12.2026 13:49</span></p><input id="q" type="search" placeholder="Поиск: название или ингредиент"><nav id="cats"><a href="#s0">Сезонные напитки</a><a href="#s1">Черный кофе</a><a href="#s2">Кофе с молоком</a><a href="#s3">Кофе на сливках</a><a href="#s4">Какао и матча</a><a href="#s5">Чайные коктейли</a><a href="#s6">Чаи</a><a href="#s7">Смузи, лимонады, фреш</a><a href="#s8">Коктейли и алкоголь</a><a href="#s9">Настойки</a><a href="#s10">Заготовки</a><a href="#s11">Сроки годности заготовок</a></nav></header>
+<header><button id="tg">Тема</button><h1>Высоко · Меню бара</h1><p class="upd">Обновлено: <span id="upd" data-utc="2026-12-27T13:00:10Z">27.12.2026 14:00</span></p><input id="q" type="search" placeholder="Поиск: название или ингредиент"><nav id="cats"><a href="#s0">Сезонные напитки</a><a href="#s1">Черный кофе</a><a href="#s2">Кофе с молоком</a><a href="#s3">Кофе на сливках</a><a href="#s4">Какао и матча</a><a href="#s5">Чайные коктейли</a><a href="#s6">Чаи</a><a href="#s7">Смузи, лимонады, фреш</a><a href="#s8">Коктейли и алкоголь</a><a href="#s9">Настойки</a><a href="#s10">Заготовки</a><a href="#s11">Сроки годности заготовок</a></nav></header>
 <main><section id="s0"><h2>Сезонные напитки</h2><details><summary><span class="name">Капучино пряная груша 0,2/0,3</span>
 <span class="comp"></span></summary>
 <div class="body">
@@ -593,7 +597,7 @@ sec.style.display=any?"":"none";});};
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".seg button");if(!b)return;
 var det=b.closest("details"),i=b.getAttribute("data-i");det.setAttribute("data-size",i);
 det.querySelectorAll(".seg button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-i")===i);});});
-</script><script>
+</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}</script><script>
 (function(){
 var u = document.getElementById('upd');
 if (u) { var d = new Date(u.getAttribute('data-utc')); if (!isNaN(d)) u.textContent = d.toLocaleString('ru-RU', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}); }
